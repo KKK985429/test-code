@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paper Signal Chat</title>
+    <meta
+      name="description"
+      content="A static browser chat client for OpenAI-compatible APIs."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="info-panel">
+        <p class="eyebrow">Issue #1 Follow-Up</p>
+        <h1>Paper Signal Chat</h1>
+        <p class="lede">
+          A static chat client for OpenAI-compatible APIs, designed as a
+          bright editorial workspace instead of a placeholder developer page.
+        </p>
+        <div class="info-grid">
+          <section>
+            <p class="section-label">Purpose</p>
+            <p>
+              Turn a nearly empty repository into a concrete, usable artifact.
+            </p>
+          </section>
+          <section>
+            <p class="section-label">Storage</p>
+            <p>
+              API base URL, model, and key are saved locally in your browser.
+            </p>
+          </section>
+          <section>
+            <p class="section-label">Request Path</p>
+            <p><code>/chat/completions</code> via plain <code>fetch</code>.</p>
+          </section>
+        </div>
+      </aside>
+
+      <main class="app-card">
+        <section class="control-panel" aria-label="Model configuration">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Connection</p>
+              <h2>Model Console</h2>
+            </div>
+            <span id="statusBadge" class="status-badge">Idle</span>
+          </div>
+
+          <div class="config-grid">
+            <label class="field">
+              <span>API Base URL</span>
+              <input
+                id="baseUrlInput"
+                name="baseUrl"
+                type="url"
+                placeholder="https://api.openai.com/v1"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="field">
+              <span>Model</span>
+              <input
+                id="modelInput"
+                name="model"
+                type="text"
+                placeholder="gpt-4o-mini"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="field field-wide">
+              <span>API Key</span>
+              <input
+                id="apiKeyInput"
+                name="apiKey"
+                type="password"
+                placeholder="Paste your API key"
+                autocomplete="off"
+              />
+            </label>
+          </div>
+        </section>
+
+        <section class="chat-panel">
+          <div class="chat-header">
+            <div>
+              <p class="eyebrow">Conversation</p>
+              <h2>Signal Thread</h2>
+            </div>
+            <button id="clearButton" class="ghost-button" type="button">
+              Clear
+            </button>
+          </div>
+
+          <div id="errorBanner" class="error-banner" hidden></div>
+
+          <ol id="messageList" class="message-list" aria-live="polite"></ol>
+
+          <form id="chatForm" class="composer">
+            <label class="field field-wide composer-field">
+              <span>Prompt</span>
+              <textarea
+                id="messageInput"
+                name="message"
+                rows="4"
+                placeholder="Ask for a summary, a draft, or a coding explanation."
+              ></textarea>
+            </label>
+
+            <div class="composer-footer">
+              <p class="hint">
+                Press <kbd>Enter</kbd> to send. Use <kbd>Shift</kbd> +
+                <kbd>Enter</kbd> for a new line.
+              </p>
+              <button id="sendButton" class="send-button" type="submit">
+                Send Message
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <template id="messageTemplate">
+      <li class="message">
+        <div class="message-meta">
+          <span class="message-role"></span>
+          <span class="message-index"></span>
+        </div>
+        <div class="message-body"></div>
+      </li>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
